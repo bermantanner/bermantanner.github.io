@@ -16,24 +16,14 @@
     const spec = generate();
     label = `1 in ${odds(spec).oneIn.toLocaleString()}`;
 
-    const palette = () => {
-      const root = getComputedStyle(document.documentElement);
-      return {
-        base: root.getPropertyValue('--fg').trim(),
-        ink: root.getPropertyValue('--bg').trim()
-      };
+    const root = getComputedStyle(document.documentElement);
+    const palette = {
+      base: root.getPropertyValue('--fg').trim(),
+      ink: root.getPropertyValue('--bg').trim()
     };
-    const avatar = mount(canvas, spec, { size, palette: palette() });
+    const avatar = mount(canvas, spec, { size, palette });
 
-    // The tokens change with the OS theme; recolour rather than redraw.
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const recolour = () => avatar.setOptions({ palette: palette() });
-    query.addEventListener('change', recolour);
-
-    return () => {
-      query.removeEventListener('change', recolour);
-      avatar.destroy();
-    };
+    return () => avatar.destroy();
   });
 
   // Each click spawns its own floater so rapid clicks stack rather than reset.

@@ -46,7 +46,7 @@ export const projects = [
     mediaSrc: '/projects/shader-background.jpg',
     mediaAlt: 'Procedural fluid-noise shader background',
     description:
-      'Procedural fluid-noise WebGL background for SvelteKit. No runtime dependencies, and it stops drawing entirely when offscreen. It\'s the background running on this site.',
+      'Procedural fluid-noise WebGL background for SvelteKit. No runtime dependencies, and it stops drawing entirely when offscreen.',
     actions: [
       { label: 'Live Demo', url: 'https://bermantanner.github.io/svelte-shader-background/' },
       { label: 'GitHub', url: 'https://github.com/bermantanner/svelte-shader-background' }
